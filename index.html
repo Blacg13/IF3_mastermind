@@ -1,13 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mastermind</title>
+    <meta name="description" content="Jeu de déduction : trouve le code secret de 4 couleurs en 10 essais.">
+    <title>Mastermind</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='30' cy='30' r='20' fill='%23d32f2f'/><circle cx='70' cy='30' r='20' fill='%231565c0'/><circle cx='30' cy='70' r='20' fill='%232e7d32'/><circle cx='70' cy='70' r='20' fill='%23fbc02d'/></svg>">
     <link rel="stylesheet" href="./style/global.css">
+    <script src="./script/regles.js" defer></script>
     <script src="./script/main.js" defer></script>
 </head>
 <body>
-    
+    <header>
+        <h1>Mastermind</h1>
+        <details class="regles">
+            <summary>Règles du jeu</summary>
+            <ul>
+                <li>L'ordinateur cache un code de <strong>4 couleurs</strong> parmi 6. Une couleur peut apparaître plusieurs fois.</li>
+                <li>Tu as <strong>10 essais</strong> pour le trouver.</li>
+                <li>Après chaque essai, tu reçois deux indices :
+                    <span class="indice-exemple"><span class="pion-indice bien" aria-hidden="true"></span> bien placé</span> (bonne couleur, bonne position) et
+                    <span class="indice-exemple"><span class="pion-indice mal" aria-hidden="true"></span> mal placé</span> (bonne couleur, mauvaise position).
+                </li>
+                <li>Clavier : touches <kbd>1</kbd> à <kbd>6</kbd> pour les couleurs, <kbd>Retour arrière</kbd> pour effacer, <kbd>Entrée</kbd> pour valider.</li>
+            </ul>
+        </details>
+    </header>
+
+    <main>
+        <section class="saisie" aria-labelledby="titre-saisie">
+            <h2 id="titre-saisie" tabindex="-1">Ton essai <span id="numero-essai">1</span> / 10</h2>
+
+            <ol class="rangee rangee-courante" id="essai-courant" aria-label="Essai en cours"></ol>
+
+            <div class="palette" id="palette" role="group" aria-label="Choisir une couleur"></div>
+
+            <div class="actions">
+                <button type="button" id="effacer" class="bouton secondaire">Effacer</button>
+                <button type="button" id="valider" class="bouton" disabled>Valider</button>
+            </div>
+
+            <p id="statut" class="statut" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="historique" aria-labelledby="titre-historique">
+            <h2 id="titre-historique">Essais précédents</h2>
+            <p id="aucun-essai" class="vide">Aucun essai pour l'instant.</p>
+            <ol id="liste-essais" class="liste-essais"></ol>
+        </section>
+    </main>
+
+    <dialog id="fin" aria-labelledby="titre-fin">
+        <h2 id="titre-fin"></h2>
+        <p id="message-fin"></p>
+        <p>Le code secret était :</p>
+        <ol class="rangee" id="solution" aria-label="Code secret"></ol>
+        <button type="button" id="rejouer" class="bouton">Rejouer</button>
+    </dialog>
 </body>
 </html>
