@@ -19,6 +19,21 @@ let essai = [];
 let essaisJoues = 0;
 let partieFinie = false;
 
+// Symbole de chaque couleur, dessiné en SVG pour être parfaitement centré
+// dans le pion (les caractères ● ■ ▲… ne le sont pas, selon la police).
+const FORMES = {
+  rouge: '<circle r="6" />',
+  bleu: '<rect x="-5.5" y="-5.5" width="11" height="11" />',
+  vert: '<polygon points="0,-6.5 7,5.5 -7,5.5" />',
+  jaune: '<polygon points="0.00,-6.90 1.82,-1.91 7.13,-1.72 2.95,1.56 4.41,6.67 0.00,3.70 -4.41,6.67 -2.95,1.56 -7.13,-1.72 -1.82,-1.91" />',
+  violet: '<polygon points="0,-7.5 7.5,0 0,7.5 -7.5,0" />',
+  orange: '<path d="M-2,-7H2V-2H7V2H2V7H-2V2H-7V-2H-2Z" />',
+};
+
+function symbole(id) {
+  return `<svg class="symbole" viewBox="-9 -9 18 18" aria-hidden="true" focusable="false">${FORMES[id]}</svg>`;
+}
+
 const couleurParId = (id) => COULEURS.find((c) => c.id === id);
 
 /** Crée un pion coloré (élément de liste) pour une couleur, ou un emplacement vide. */
@@ -28,7 +43,7 @@ function creerPion(id) {
   if (id) {
     const couleur = couleurParId(id);
     li.classList.add(`couleur-${id}`);
-    li.innerHTML = `<span aria-hidden="true">${couleur.symbole}</span><span class="sr-only">${couleur.nom}</span>`;
+    li.innerHTML = `${symbole(id)}<span class="sr-only">${couleur.nom}</span>`;
   } else {
     li.classList.add("vide");
     li.innerHTML = `<span class="sr-only">Vide</span>`;
@@ -141,7 +156,7 @@ COULEURS.forEach((couleur, index) => {
   const bouton = document.createElement("button");
   bouton.type = "button";
   bouton.className = `bouton-couleur couleur-${couleur.id}`;
-  bouton.innerHTML = `<span aria-hidden="true">${couleur.symbole}</span><span class="raccourci" aria-hidden="true">${index + 1}</span>`;
+  bouton.innerHTML = `${symbole(couleur.id)}<span class="raccourci" aria-hidden="true">${index + 1}</span>`;
   bouton.setAttribute("aria-label", `${couleur.nom} (touche ${index + 1})`);
   bouton.addEventListener("click", () => ajouterCouleur(couleur.id));
   PALETTE.append(bouton);
