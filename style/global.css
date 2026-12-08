@@ -128,6 +128,12 @@ section {
   border: 2px solid rgb(0 0 0 / 0.25);
 }
 
+.symbole {
+  width: 60%;
+  height: 60%;
+  fill: currentColor;
+}
+
 .pion.vide {
   background: var(--fond);
   border: 2px dashed var(--bordure);
@@ -270,25 +276,31 @@ section {
   gap: 0.25rem;
 }
 
+/* Les trois sortes d'indices ont exactement la même forme et la même taille :
+   seul le remplissage change. */
 .pion-indice {
   display: inline-block;
   width: 0.9rem;
   height: 0.9rem;
   border-radius: 50%;
-  border: 2px solid var(--bordure);
-  background: transparent;
+  border: 2px solid var(--texte);
   vertical-align: middle;
 }
 
-/* Bien placé : pastille pleine noire. Mal placé : anneau blanc cerclé de noir. */
+/* Bien placé : pastille noire. */
 .pion-indice.bien {
   background: var(--texte);
-  border-color: var(--texte);
 }
 
+/* Mal placé : pastille blanche cerclée de noir. */
 .pion-indice.mal {
   background: #fff;
-  border-color: var(--texte);
+}
+
+/* Aucun indice : pastille grise. */
+.pion-indice:not(.bien, .mal) {
+  background: var(--bordure);
+  border-color: var(--bordure);
 }
 
 /* Fenêtre de fin */
